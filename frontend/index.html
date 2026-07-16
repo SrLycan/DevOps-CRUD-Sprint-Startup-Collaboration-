@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Registro de Visitantes - Centro Cultural Inteligente</title>
+<style>
+  :root {
+    --primary: #4b2e83;
+    --accent: #f2a900;
+    --bg: #f7f5fb;
+  }
+  * { box-sizing: border-box; }
+  body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: var(--bg);
+    margin: 0;
+    padding: 2rem;
+    color: #222;
+  }
+  h1 {
+    color: var(--primary);
+    text-align: center;
+  }
+  .container {
+    max-width: 700px;
+    margin: 0 auto;
+  }
+  form {
+    background: white;
+    padding: 1.5rem;
+    border-radius: 10px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+    display: grid;
+    gap: 1rem;
+  }
+  label { font-weight: 600; }
+  input, select {
+    width: 100%;
+    padding: 0.6rem;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+  }
+  button {
+    background: var(--primary);
+    color: white;
+    border: none;
+    padding: 0.7rem;
+    border-radius: 6px;
+    font-weight: bold;
+    cursor: pointer;
+  }
+  button:hover { background: var(--accent); color: #222; }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 2rem;
+    background: white;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+  }
+  th, td {
+    padding: 0.7rem;
+    text-align: left;
+    border-bottom: 1px solid #eee;
+  }
+  th { background: var(--primary); color: white; }
+  #msg { text-align: center; font-weight: bold; }
+</style>
+</head>
+<body>
+<div class="container">
+  <h1>Registro de Visitantes</h1>
+  <form id="formVisitante">
+    <div>
+      <label for="nombre">Nombre</label>
+      <input type="text" id="nombre" required>
+    </div>
+    <div>
+      <label for="correo">Correo</label>
+      <input type="email" id="correo" required>
+    </div>
+    <div>
+      <label for="categoria">Categoría de Entrada</label>
+      <select id="categoria" required>
+        <option value="General">General</option>
+        <option value="VIP">VIP</option>
+        <option value="Estudiante">Estudiante</option>
+      </select>
+    </div>
+    <button type="submit">Registrar</button>
+  </form>
+  <p id="msg"></p>
+  <table>
+    <thead>
+      <tr><th>ID</th><th>Nombre</th><th>Correo</th><th>Categoría</th></tr>
+    </thead>
+    <tbody id="tablaVisitantes"></tbody>
+  </table>
+</div>
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,31 @@
+name: Deploy CRUD Centro Cultural
+
+on:
+  push:
+    branches: [main]
+
+jobs:
+  validar-y-desplegar:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout del código
+        uses: actions/checkout@v4
+
+      - name: Validar sintaxis de docker-compose (linter)
+        run: |
+          docker compose config > /dev/null && echo "docker-compose.yml es válido"
+
+      - name: Desplegar en EC2 vía SSH
+        uses: appleboy/ssh-action@v1.0.3
+        with:
+          host: ${{ secrets.SERVER_IP }}
+          username: ${{ secrets.SERVER_USER }}
+          key: ${{ secrets.SSH_PRIVATE_KEY }}
+          script: |
+            cd ~/centro-cultural || git clone https://github.com/${{ github.repository }}.git ~/centro-cultural
+            cd ~/centro-cultural
+            git fetch origin main
+            git reset --hard origin/main
+            docker compose down
+            docker compose up -d --build
+            docker compose ps
